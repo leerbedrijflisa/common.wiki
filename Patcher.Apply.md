@@ -20,10 +20,12 @@ The object to which to apply the patches.
 
 Return value
 ------------
+
 A list of error messages that describe what went wrong while applying the patches. If applying the patches succeeds, the list will be empty.
 
 Example
 -------
+
 You typically use `Patcher.Apply` in a Web API controller.
 
 ```C#
@@ -32,21 +34,28 @@ public class MoviesController
     [HttpPatch("{id}")]
     public IActionResult Patch(string id, [FromBody] Patch[] patches)
     {
-        var article = _db.FetchMovie(id);
+        var movie = _db.FetchMovie(id);
+        if (movie == null)
+        {
+            return new HttpNotFoundResult();        
+        }
 
-        var errors = Patcher.Apply(patches, article);
+        var errors = Patcher.Apply(patches, movie);
         if (errors.Count() > 0)
         {
             return new BadRequestObjectResult(errors);
         }
 
-        return new HttpOkObjectResult(article);
+        _db.UpdateMovie(movie);
+
+        return new HttpOkObjectResult(movie);
     }
 }
 ```
 
 Availability
 ------------
+
 **Namespace**
 Lisa.Common.WebApi
 

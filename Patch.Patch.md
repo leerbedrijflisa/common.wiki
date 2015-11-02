@@ -29,6 +29,7 @@ The value that the patch applies to the object. Exactly what the value does, dep
 
 Examples
 --------
+
 You typically don't instantiate a [Patch](Patch) object yourself. Instead, you accept an array of patches in a Web API controller.
 
 
@@ -38,15 +39,21 @@ public class MoviesController
     [HttpPatch("{id}")]
     public IActionResult Patch(string id, [FromBody] Patch[] patches)
     {
-        var article = _db.FetchMovie(id);
+        var movie = _db.FetchMovie(id);
+        if (movie == null)
+        {
+            return new HttpNotFoundResult();        
+        }
 
-        var errors = Patcher.Apply(patches, article);
+        var errors = Patcher.Apply(patches, movie);
         if (errors.Count() > 0)
         {
             return new BadRequestObjectResult(errors);
         }
 
-        return new HttpOkObjectResult(article);
+        _db.UpdateMovie(movie);
+
+        return new HttpOkObjectResult(movie);
     }
 }
 ```
@@ -75,6 +82,7 @@ public class ReplacePatchTest
 
 Availability
 ------------
+
 **Namespace**
 Lisa.Common.WebApi
 

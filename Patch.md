@@ -6,10 +6,27 @@ A patch that needs to be applied to an object.
 You can use the `Patch` class in a Web API controller to catch patches send in JSON-format. A `Patch` instance represents one patch, but a `PATCH` request to the Web API can represent multiple patches.
 
 ```JSON
-[
-  { "action": "replace", "field": "title", "value": "Chocolat" },
-  { "action": "add", "field": "writers", "value": "Joanne Harris" } 
-]
+PATCH /movies/shawshank-redemption
+Host: www.example.com
+
+[{
+    "action": "replace",
+    "field": "title",
+    "value": "The Shawshank Redemption"
+}, {
+    "action": "add",
+    "field": "writers",
+    "value": "Stephen King"
+}, {
+    "action": "remove",
+    "field": "awards",
+    "value": {
+        "prize":"Academy Award",
+        "category": "Best Picture",
+        "year": "1994"
+    }
+}]
+
 ```
 
 Use the [Patcher](Patcher) to apply the patches.
