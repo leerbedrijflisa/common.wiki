@@ -99,7 +99,7 @@ All or nothing
 
 As you can see from the example, you can apply multiple patches at once. This is, of course, more efficient – you don't need a separate request for each patch – but there is another reason this is important: if one patch fails, none will be applied.
 
-(convincing example here)
+Suppose you are creating blogging software and you receive two patches on a blog post: the status has changed from `draft` to `published` and the contents of the post have changed. The first patch gets applied without a hitch. There's a problem with the second post, however, because the field is specified as `content` instead of `contents`. Now the blog post gets published without the new contents.   
 
 The [`Patcher`][] class helps out with scenarios like these. [`Patcher.Apply`][] accepts a list of patches and verifies each patch before applying them all. In case anything is wrong, it gives back a list of error messages and cancels all patches. As long as [`Patcher.Apply`][] doesn't [throw an exception](#patch-verification-and-exceptions), it will either apply all patches or none of them.
 
