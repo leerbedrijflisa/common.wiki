@@ -7,7 +7,11 @@ The name of the property the patch affects.
 public string Field { get; set; }
 ```
 
-`Field` must contain a valid name of a public, non-static property on the object the patch is applied to and the property must have a public setter. The name is case-insensitive.
+When applying the patch, `Field` must contain the name of the property of the object being patched. The name is case-insensitive, but the property must abide by the following rules.
+
+* The property is public.
+* The property is non-static.
+* The property has a public setter.
 
 Availability
 ------------

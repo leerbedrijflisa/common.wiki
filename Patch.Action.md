@@ -1,5 +1,5 @@
-[Patch](Patch).Action
-=====================
+[Patch][].Action
+================
 
 The effect the patch should have on an object.
 
@@ -10,13 +10,13 @@ public string Action { get; set; }
 `Action` must always be one of the following values.
 
 *replace*
-Replaces the value of the property specified by [Field](Patch.Field) with the value specified by [Value](Patch.Value). 
+Replaces the value of the property specified by [`Field`][] with the value specified by [`Value`][]. 
 
 *add*
-Adds the value specified by [Value](Patch.Value) to the list specified by [Field](Patch.Field).
+Adds the value specified by [`Value`][] to the list specified by [`Field`][].
 
 *remove*
-Removes the value specified by [Value](Patch.Value) from the list specified by [Field](Patch.Field). If the value doesn't exist, the patch has no effect.
+Removes the first occurrence of the value specified by [`Value`][] from the list specified by [`Field`][]. If the value doesn't exist, the patch has no effect.
 
 Availability
 ------------
@@ -27,4 +27,8 @@ Lisa.Common.WebApi
 Lisa.Common.WebApi
 
 **Version**
-1 or higher 
+1 or higher
+
+  [Patch]:   Patch
+  [`Field`]: Patch.Field
+  [`Value`]: Patch.Value

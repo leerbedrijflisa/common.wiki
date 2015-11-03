@@ -7,7 +7,23 @@ Applies a collection of patches to an object.
 public static IEnumerable<string> Apply(IEnumerable<Patch> patches, object obj)
 ```
 
-When one of the patches fails, none of the patches will be applied.
+`Patcher.Apply` verifies the patches before applying them. It runs the following verifications on all patches.
+
+* [`Action`][] is either `replace`, `add`, or `remove`.
+* The member specified by [`Field`][] exists on the object being patched.
+
+It also runs the following verifications on `replace` patches.
+
+* [`Value`][] can be assigned to the member specified by [`Field`][] (based on type).
+
+it also runs the following verifications on `add` and `remove` patches.
+
+* The member specified by [`Field`][] implements `IList<>`.
+* [`Value`][] can be added to or removed from the member specified by [`Field`][] (based on type).
+
+If one of the patches fails verification, none of the patches will be applied.
+
+It is possible that the setter of the property being patched throws an exception. In that case, `Patcher.Apply` propagates the exception to the caller without rolling back any of the patches already applied.   
 
 Parameters
 ----------
@@ -64,3 +80,7 @@ Lisa.Common.WebApi
 
 **Version**
 1 or higher
+
+  [`Action`]: Patch.Action
+  [`Field`]:  Patch.Field
+  [`Value`]:  Patch.Value

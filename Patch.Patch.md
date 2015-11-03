@@ -25,7 +25,7 @@ The effect the patch should have on an object. Valid values are `replace`, `add`
 The name of the property the patch affects.
 
 *value*
-The value that the patch applies to the object. Exactly what the value does, depends on the patch's action. The value should be formatted as JSON. Note that you need to put quotes around your strings, so in C# that would look like `"'Hello, world!'"`.
+The value that the patch applies to the object. Exactly what the value does, depends on the patch's action. The value should be formatted as JSON. Note that if the value is a string, you need to put quotes around it, so in C# that would look like `"'Hello, world!'"`.
 
 Examples
 --------
