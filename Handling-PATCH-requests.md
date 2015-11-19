@@ -32,7 +32,7 @@ As you can see, a `PATCH` request can contain many patches and each patch has an
 Example
 -------
 
-If you don't care for all the ramblings about the hows and the whys, and you just want some code to copy, here it is. Note that this code doesn't check whether the user has authorization to apply patches, so you still need to add that. 
+If you don't care for all the ramblings about the hows and the whys, and you just want some code to copy, here it is. Note that this code doesn't check whether the user has authorization to apply patches, nor does it validate the resource after applying the patches, so you still need to add that. 
 
 
 ```C#
