@@ -99,7 +99,7 @@ public async Task<ActionResult> Post([FromBody] DynamicModel book)
 }
 ```
 
-You typically validate a list of patches in the `Patch` action of a controller by calling [`Validate(DynamicModel)`].
+You typically validate a list of patches in the `Patch` action of a controller by calling [`Validate(IEnumerable<Patch>, DynamicModel)`].
 
 ```C#
 [HttpPatch("{id}")]
@@ -130,6 +130,7 @@ public async Task<ActionResult> Patch([FromBody] Patch[] patches, int id)
 
   [`DynamicModel`]: DynamicModel-class-(Lisa.Common.WebApi)
   [`Validate(DynamicModel)`]: Validator.Validate(DynamicModel)-method-(Lisa.Common.WebApi)
+  [`Validate(IEnumerable<Patch>, DynamicModel)`]: Validator.Validate(DynamicModel,-IEnumerable<Patch>-method-(Lisa.Common.WebApi)
   [`ValidateModel()`]: Validator.DynamicModel-method-(Lisa.Common.WebApi)
   [`ValidatePatch()`]: Validator.ValidatePatch-method-(Lisa.Common.WebApi)
   [`Patch`]: Patch-class-(Lisa.Common.WebApi)
