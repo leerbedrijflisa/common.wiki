@@ -44,7 +44,7 @@ The values collection, provided as an anonymous object, provide values to the cl
 Using custom validation functions
 =================================
 
-You can specify custom validation functions in the same way as default ones. The following example shows a field that can't be empty (a default validation function) and that should be lowercase (the custom validation function from the example above).
+You can use custom validation functions in the same way as default ones. The following example shows a field that can't be empty (a default validation function) and that should be lowercase (the custom validation function from the example above).
 
 ```C#
 protected virtual void ValidateModel()
@@ -52,6 +52,11 @@ protected virtual void ValidateModel()
     Required("title", NotEmpty, Lowercase);
 }
 ```
+
+Validation function with parameters
+===================================
+
+Sometimes, you want to provide parameters to your custom validation function. In that case, the function you write needs to return the validation function. 
 
 
   [`Error`]: Error-class-(Lisa.Common.WebApi)
