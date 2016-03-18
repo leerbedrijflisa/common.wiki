@@ -1,5 +1,15 @@
+3.0.0
+-----
+Friday, March 18, 2016
+
+### Breaking changes
+
+* `Patch` now accepts any type of value, not just strings.
+
 2.0.0
 -----
+
+Thursday, March 17, 2016
 
 ### Breaking changes
 
@@ -13,6 +23,8 @@
 
 1.0.0
 -----
+
+Sunday, March 13, 2016
 
 ### Features
 
