@@ -30,6 +30,10 @@ Methods
 
   Called from [`ValidatePatch()`] to indicate that the given field can be patched.
 
+* [`protected virtual void `**`NotEmpty`**`(string fieldName, object value)`](NotEmpty-method-(Lisa.Common.WebApi))
+
+  Model validation function that reports an error if the given value is empty.
+
 * [`protected void `**`Optional`**`(string fieldName, params Action<string, object>[] validationFunctions)`](Optional-method-(Lisa.Common.WebApi))
 
   Called from [`ValidateModel()`] to indicate that the given field is optional and that the specified validation rules apply.
