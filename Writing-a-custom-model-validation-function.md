@@ -41,6 +41,18 @@ The error message is primarily used for debugging purposes. Clients of your web 
 
 The values collection, provided as an anonymous object, provide values to the client that they can use for providing translations. The fields you specify and the names of those fields depend on the error you report, so you are free to choose which fields you add to the collection.
 
+Using custom validation functions
+=================================
+
+You can specify custom validation functions in the same way as the default ones. The following example shows a field that can't be empty (a default validation function) and that should be lowercase (the custom validation function from the example above).
+
+```C#
+protected virtual void ValidateModel()
+{
+    Required("title", NotEmpty, Lowercase);
+}
+```
+
 
   [`Error`]: Error-class-(Lisa.Common.WebApi)
   [`Result`]: Result-class-(Lisa.Common.WebApi)
