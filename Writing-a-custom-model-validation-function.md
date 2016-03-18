@@ -19,7 +19,7 @@ private void Lowercase(string fieldName, object value)
             {
                 Code = 1,
                 Message = $"'{fieldName}' must be all lowercase",
-                Values =
+                Values = new
                 {
                     Field = fieldName
                 }
@@ -29,6 +29,17 @@ private void Lowercase(string fieldName, object value)
     }
 }
 ```
+
+Reporting a validation error
+============================
+
+You use an [`Error`] object to report a validation error. An [`Error`] object has three properties: the error code, the error message, and a collection of values.
+
+The error code identifies the error to the clients of your web API. Once you decided on an error code for a certain type of error, you shouldn't change it, because it would be a breaking change in your web API. You can freely choose any value smaller than 65536 for your error codes. Error codes from 65536 and upwards are used by `Lisa.Common.WebApi`.
+
+The error message is primarily used for debugging purposes. Clients of your web API shouldn't use it directly, but a programmer of a client can use it during debugging to figure out what went wrong.
+
+The values collection, provided as an anonymous object, provide values to the client that they can use for providing translations. The fields you specify and the names of those fields depend on the error you report, so you are free to choose which fields you add to the collection.
 
 
   [`Error`]: Error-class-(Lisa.Common.WebApi)
