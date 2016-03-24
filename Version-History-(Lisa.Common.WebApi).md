@@ -1,3 +1,13 @@
+3.1.0
+-----
+Thursday, March 24, 2016
+
+### Features
+
+* You can now use `Ignore()` in `ValidateModel()` to indicate that a field should not be validated at all.
+* `DynamicModel` now returns `null` for properties that don't exist.
+* Added `Length`, `MaxLength`, and `MinLength` for validating the length of an array or string.
+
 3.0.0
 -----
 Friday, March 18, 2016
