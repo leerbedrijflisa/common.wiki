@@ -53,3 +53,29 @@ Value    | Description
 Field    | The name of the field that didn't pass validation.
 Maximum  | The maximum length in characters (for a string) or items (for an array).
 Actual   | The actual length in characters (for a string) or items (for an array).
+
+## Patch validation
+
+### 8388608 - Invalid action
+
+`Action` is not a valid patch action.
+
+Value    | Description
+---------|------------
+Action   | The specified patch action.
+
+### 16777216 - Invalid field
+
+The resource doesn't have a field named `Field`.
+
+Value  | Description
+-------|------------
+Field  | The name of the field you're trying to patch.
+
+### 25165824 - Patch not allowed
+
+The field you're trying to patch exists on the resource, but you are not allowed to patch it.
+
+Value  | Description
+-------|------------
+Field  | The name of the field you're trying to patch.
