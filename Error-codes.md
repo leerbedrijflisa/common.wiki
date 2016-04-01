@@ -54,6 +54,16 @@ Field    | The name of the field that didn't pass validation.
 Maximum  | The maximum length in characters (for a string) or items (for an array).
 Actual   | The actual length in characters (for a string) or items (for an array).
 
+### 229376 - Incorrect value
+
+The field has value `Actual`, but should have one of the values in `Values`.
+
+Value    | Description
+---------|------------
+Field    | The name of the field that didn't pass validation.
+Values   | A list of acceptable values.
+Actual   | The actual value.
+
 ## Patch validation
 
 ### 8388608 - Invalid action
