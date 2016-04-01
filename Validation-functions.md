@@ -13,3 +13,11 @@
 * `NotEmpty`
 
   The value should not be `null` and it should not be an empty string (whitespace is ignored).
+
+* `OneOf(ValidationOptions options, params string[] accepted)`
+
+  `OneOf(params string[] accepted)`
+
+  `OneOf(params double[] accepted)`
+
+  The value should be one of the `accepted` values, or it should be an array containing only `accepted` values. You can use `options` to specify whether strings are case sensitive or not. By default, strings are case insensitive.
