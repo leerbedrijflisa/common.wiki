@@ -1,3 +1,17 @@
+3.2.0
+-----
+Wednesday, April 13, 2016
+
+### Features
+
+* You can perform model validation on fields inside (nested) objects and (nested arrays).
+* `DynamicModel` now supports nested fields.
+* Added `TypeOf` for validating the type of a value.
+* Added `IsArray` for validating the type of array items.
+* Added `Match` for validating a value against a regular expression.
+* The `OneOf` validation function can now validate values inside arrays.
+* You can now indicate whether the `OneOf` validation function should be case sensitive or not.
+
 3.1.0
 -----
 Thursday, March 24, 2016
@@ -7,6 +21,7 @@ Thursday, March 24, 2016
 * You can now use `Ignore()` in `ValidateModel()` to indicate that a field should not be validated at all.
 * `DynamicModel` now returns `null` for properties that don't exist.
 * Added `Length`, `MaxLength`, and `MinLength` for validating the length of an array or string.
+* Added `OneOf` for validating that a value adheres to a specific set of values.
 
 3.0.0
 -----
