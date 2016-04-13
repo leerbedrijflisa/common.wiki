@@ -64,6 +64,27 @@ Field    | The name of the field that didn't pass validation.
 Values   | A list of acceptable values.
 Actual   | The actual value.
 
+### 262144 - Invalid type
+
+The value of the field is of type `Actual`, but should be one of the following types: `Expected`.
+
+Value    | Description
+---------|------------
+Field    | The name of the field that didn't pass validation.
+Value    | The value of the field.
+Expected | The expected type of the field's value. If multiple types are acceptable, this is an array; otherwise, it's a string.
+Actual   | The actual type of the field's value.
+
+### 294912 - No match
+
+The value of the field should match the regular expression `Pattern`.
+
+Value    | Description
+---------|------------
+Field    | The name of the field that didn't pass validation.
+Value    | The value of the field.
+Pattern  | The regular expression against which the field's value is matched.
+
 ## Patch validation
 
 ### 8388608 - Invalid action
