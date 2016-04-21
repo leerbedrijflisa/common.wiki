@@ -56,7 +56,35 @@ protected virtual void ValidateModel()
 Validation function with parameters
 ===================================
 
-Sometimes, you want to provide parameters to your custom validation function. In that case, the function you write needs to return the validation function. 
+Sometimes, you want to provide parameters to your custom validation function. In that case, the function you write needs to return the validation function.
+
+```C#
+private Action<string, object> Length(int length)
+{
+    return (fieldName, value) =>
+    {
+        if (value is string)
+        {
+            string stringValue = (string) value;
+            if (stringValue.Length != length)
+            {
+                var error = new Error
+                {
+                    Code = 1,
+                    Message = $"'{fieldName}' must be {length} characters long.",
+                    Values = new
+                    {
+                        Field = fieldName,
+                        Expected = length,
+                        Actual = stringValue.Length
+                    }
+                };
+                Result.Errors.Add(error);
+            }
+        }
+    }
+}
+```
 
 
   [`Error`]: Error-class-(Lisa.Common.WebApi)
