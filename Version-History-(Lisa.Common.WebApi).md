@@ -4,7 +4,7 @@ Wednesday, April 13, 2016
 
 ### Features
 
-* You can perform model validation on fields inside (nested) objects and (nested arrays).
+* You can perform model validation on fields inside (nested) objects and (nested) arrays.
 * `DynamicModel` now supports nested fields.
 * Added `TypeOf` for validating the type of a value.
 * Added `IsArray` for validating the type of array items.
