@@ -1,6 +1,6 @@
 * `IsArray(`[`DataTypes`]` expected)`
 
-  The value should be an array an all it's items should have the `expected` type. You can use a bitwise OR to specify multiple acceptable types. For example, `IsArray(DataTypes.String | DataTypes.Number)` means that any item can be either a string or a number.
+  The value should be an array and all its items should have the `expected` type. You can use a bitwise OR to specify multiple acceptable types. For example, `IsArray(DataTypes.String | DataTypes.Number)` means that any item can be either a string or a number.
 
 * `Length(int length)`
 
