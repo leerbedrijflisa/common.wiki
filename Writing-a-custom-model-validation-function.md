@@ -39,7 +39,7 @@ The error code identifies the error to the clients of your web API. Once you dec
 
 The error message is primarily used for debugging purposes. Clients of your web API shouldn't use it directly, but a programmer of a client can use it during debugging to figure out what went wrong.
 
-The values collection, provided as an anonymous object, provide values to the client that they can use for providing translations. The fields you specify and the names of those fields depend on the error you report, so you are free to choose which fields you add to the collection.
+The values collection, provided as an anonymous object, provides values to the client that they can use for providing translations. The fields you specify and the names of those fields depend on the error you report, so you are free to choose which fields you add to the collection.
 
 Using custom validation functions
 =================================
